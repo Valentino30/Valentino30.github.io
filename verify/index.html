@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verifica Email - TeamSystem ID</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(135deg, #0066cc 0%, #00a0d2 50%, #66cc99 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 40px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+    }
+    .icon {
+      width: 64px;
+      height: 64px;
+      background: #e8f5e9;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+    }
+    h1 {
+      color: #0066cc;
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    p {
+      color: #666;
+      font-size: 16px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .btn {
+      display: inline-block;
+      background: #0066cc;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+    .btn:hover { background: #0055aa; }
+    .fallback {
+      font-size: 14px;
+      color: #999;
+    }
+    .fallback a { color: #0066cc; }
+  </style>
+  <script>
+    // Get token from URL
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token');
+
+    // Try to open the app with custom URL scheme as fallback
+    function openApp() {
+      if (token) {
+        window.location.href = 'tscittadino://auth/verified?token=' + token;
+      }
+    }
+
+    // Auto-attempt to open app on page load (for browsers that didn't trigger Universal Link)
+    window.onload = function() {
+      // Small delay to allow Universal Link to work first
+      setTimeout(openApp, 500);
+    };
+  </script>
+</head>
+<body>
+  <div class="card">
+    <div class="icon">✓</div>
+    <h1>Verifica Email</h1>
+    <p>Clicca il pulsante per completare la verifica e accedere all'app.</p>
+    <a href="#" onclick="openApp(); return false;" class="btn">Apri l'App</a>
+    <p class="fallback">
+      Se l'app non si apre, <a href="https://apps.apple.com/app/citizen-app">scaricala qui</a>.
+    </p>
+  </div>
+</body>
+</html>

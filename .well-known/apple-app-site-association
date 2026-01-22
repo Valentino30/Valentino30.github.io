@@ -1,0 +1,11 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "T7KSVMZHZT.com.teamsystem.citizen",
+        "paths": ["/verify", "/verify/*"]
+      }
+    ]
+  }
+}
